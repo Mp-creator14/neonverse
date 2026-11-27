@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEONVERSE — Gaming</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;background:#070817;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 10%,rgba(124,60,255,.18),transparent 30%),radial-gradient(circle at 80% 20%,rgba(0,229,255,.14),transparent 28%),radial-gradient(circle at 50% 80%,rgba(255,60,172,.09),transparent 30%);z-index:-1}
+a{text-decoration:none;color:inherit}.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:rgba(7,8,23,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px}.logo span{color:#00e5ff;text-shadow:0 0 18px #00e5ff}.navlinks{display:flex;gap:26px;color:#b9c9ff;font-weight:700;font-size:14px}.navlinks a:hover{color:#fff;text-shadow:0 0 12px #00e5ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 19px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7c3cff,#00d9ff);box-shadow:0 0 25px rgba(0,217,255,.22);transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(124,60,255,.45)}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:80px 20px;position:relative}.hero h1{font-size:clamp(54px,11vw,120px);line-height:.85;margin:0;font-weight:1000;letter-spacing:-6px;background:linear-gradient(90deg,#7c3cff,#ff3cac,#00e5ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 25px rgba(0,229,255,.25))}.hero p{max-width:680px;margin:28px auto;color:#aab8df;font-size:18px;line-height:1.6}.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}.chip{padding:7px 12px;border:1px solid rgba(0,229,255,.25);border-radius:999px;background:rgba(0,229,255,.06);color:#bdefff;font-size:12px;font-weight:800}
+section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font-size:12px;font-weight:900;letter-spacing:3px}.title{font-size:42px;margin:8px 0 34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:linear-gradient(160deg,rgba(18,20,48,.94),rgba(9,11,30,.94));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px;position:relative;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,.2)}.card:after{content:"";position:absolute;width:180px;height:180px;right:-90px;top:-90px;background:#7c3cff;filter:blur(70px);opacity:.2}.card h3{margin:0 0 8px;font-size:22px}.card p{color:#94a5ce;line-height:1.5}.game-art{height:170px;border-radius:14px;margin-bottom:18px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 45%,rgba(0,229,255,.25),transparent 38%),linear-gradient(135deg,#171044,#301044 55%,#071c32);border:1px solid rgba(0,229,255,.18);position:relative}.game-art:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px}.tag{font-size:11px;color:#bdefff;font-weight:900;letter-spacing:1px}.play{width:100%;margin-top:8px}.leader{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}.rank{font-size:18px;font-weight:900;color:#00e5ff;width:30px}.avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3cff,#ff3cac);font-weight:900}.name{font-weight:800}.points{margin-left:auto;color:#bdefff;font-weight:800}
+.community{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.big{padding:34px}.big h2{font-size:38px;margin:10px 0}.muted{color:#94a5ce;line-height:1.6}.footer{padding:35px 6%;border-top:1px solid rgba(255,255,255,.08);color:#6e7ea7;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,3,12,.78);backdrop-filter:blur(10px);z-index:100;padding:25px}.modal.show{display:grid;place-items:center}.panel{width:min(980px,100%);height:min(720px,92vh);background:#090b20;border:1px solid rgba(0,229,255,.25);border-radius:20px;overflow:hidden;box-shadow:0 0 70px rgba(124,60,255,.2);position:relative}.close{position:absolute;right:15px;top:12px;z-index:5;border:0;background:rgba(0,0,0,.5);color:#fff;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}.game-head{height:60px;padding:16px 55px 12px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;color:#bdefff;font-weight:900}.game-wrap{height:calc(100% - 60px);position:relative}.game-wrap canvas{width:100%;height:100%;display:block;background:#080b1c}.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:999px;background:rgba(5,7,20,.75);color:#b9c9ff;font-size:12px;white-space:nowrap}.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,5,16,.22)}.start button{font-size:18px}.mobile{display:none}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.community{grid-template-columns:1fr}.navlinks{display:none}.mobile{display:block}.hero{min-height:570px}.hero h1{letter-spacing:-3px}.title{font-size:34px}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="logo" href="#home">NEON<span>VERSE</span></a><div class="navlinks"><a href="#games">Jeux</a><a href="#ranking">Classement</a><a href="#community">Communauté</a></div><a class="btn" href="#games">Jouer maintenant</a></nav>
+
+<header class="hero" id="home">
+<div><div class="chips"><span class="chip">⚡ ARCADE</span><span class="chip">🏆 COMPÉTITION</span><span class="chip">🌐 COMMUNAUTÉ</span></div>
+<h1>NEONVERSE</h1><p>Entre dans un univers gaming futuriste. Affronte tes amis, bats les records et grimpe au sommet du classement.</p><a class="btn" href="#games">EXPLORER LES JEUX →</a></div>
+</header>
+
+<section id="games"><div class="eyebrow">ARCADE NEON</div><h2 class="title">Jeux à l'affiche</h2>
+<div class="grid">
+<article class="card"><div class="game-art">🎯</div><span class="tag">RÉFLEXES • 30 SEC</span><h3>Cyber Arena</h3><p>Touche les cibles néon le plus vite possible et établis ton meilleur score.</p><button class="btn play" onclick="openGame('arena')">JOUER</button></article>
+<article class="card"><div class="game-art">🚀</div><span class="tag">SURVIE • ARCADE</span><h3>Starfall</h3><p>Traverse une pluie de météores, esquive les obstacles et survis le plus longtemps possible.</p><button class="btn play" onclick="openGame('star')">JOUER</button></article>
+<article class="card"><div class="game-art">🏎️</div><span class="tag">COURSE • 3 TOURS</span><h3>Neon Rush</h3><p>Prends le volant d'une voiture de course sur un circuit futuriste et signe le meilleur chrono.</p><button class="btn play" onclick="openGame('rush')">JOUER</button></article>
+</div></section>
+
+<section id="ranking"><div class="eyebrow">TOP PLAYERS</div><h2 class="title">Classement</h2><div class="card">
+<div class="leader"><div class="rank">1</div><div class="avatar">NX</div><div class="name">NEXUS</div><div class="points">98 420 XP</div></div>
+<div class="leader"><div class="rank">2</div><div class="avatar">V</div><div class="name">VOLT</div><div class="points">91 780 XP</div></div>
+<div class="leader"><div class="rank">3</div><div class="avatar">Z</div><div class="name">ZENITH</div><div class="points">87 340 XP</div></div>
+<div class="leader"><div class="rank">4</div><div class="avatar">PX</div><div class="name">PHANTOMX</div><div class="points">79 610 XP</div></div>
+</div></section>
+
+<section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">LIVE</div><h3>Serveur NEONVERSE</h3><p class="muted">🎮 1 248 joueurs en ligne<br>🔥 324 parties en cours<br>🏆 8 912 records enregistrés</p></div></div></section>
+
+<footer class="footer">© 2026 NEONVERSE — PLAY. COMPETE. DOMINATE.</footer>
+
+<div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeGame()">✕</button><div class="game-head"><span id="gameTitle">Jeu</span><span id="gameScore">0</span></div><div class="game-wrap" id="gameArea"></div></div></div>
+
+<script>
+const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle'),scoreEl=document.getElementById('gameScore');
+let cleanup=()=>{};
+function openGame(type){cleanup();modal.classList.add('show'); if(type==='arena')arena();if(type==='star')star();if(type==='rush')rush()}
+function closeGame(){cleanup();modal.classList.remove('show');area.innerHTML=''}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+
+function arena(){
+title.textContent='🎯 CYBER ARENA';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">Clique sur les cibles • 30 secondes</div>';
+const c=g,ctx=c.getContext('2d');let score=0,time=30,active=true,target={x:450,y:300,r:35},timer;
+function targetNew(){target={x:55+Math.random()*790,y:70+Math.random()*470,r:18+Math.random()*22}}
+function draw(){ctx.fillStyle='#080b1c';ctx.fillRect(0,0,900,600);for(let i=0;i<35;i++){ctx.fillStyle='rgba(0,229,255,.12)';ctx.fillRect((i*97)%900,(i*53)%600,2,2)}ctx.shadowBlur=30;ctx.shadowColor='#00e5ff';ctx.strokeStyle='#00e5ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(target.x,target.y,target.r,0,7);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#ff3cac';ctx.beginPath();ctx.arc(target.x,target.y,8,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 18px Arial';ctx.fillText('TEMPS '+time+'s',20,35);ctx.fillText('SCORE '+score,760,35)}
+c.onclick=e=>{if(!active)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*600/r.height;if(Math.hypot(x-target.x,y-target.y)<target.r){score+=10;targetNew();draw()}}
+targetNew();draw();timer=setInterval(()=>{time--;scoreEl.textContent='Score '+score;if(time<=0){active=false;clearInterval(timer);scoreEl.textContent='🏆 '+score+' points'}draw()},1000);cleanup=()=>{active=false;clearInterval(timer)}
+}
+
+function star(){
+title.textContent='🚀 STARFALL';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour déplacer • ↑ pour accélérer</div>';
+const c=g,ctx=c.getContext('2d');let keys={},x=450,y=520,score=0,lives=3,run=true,stars=[],rocks=[];
+for(let i=0;i<65;i++)stars.push({x:Math.random()*900,y:Math.random()*600,s:1+Math.random()*2});
+for(let i=0;i<8;i++)rocks.push({x:Math.random()*900,y:-Math.random()*600,r:15+Math.random()*22,v:2+Math.random()*3});
+function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}addEventListener('keydown',kd);addEventListener('keyup',ku);
+function frame(){if(!run)return;ctx.fillStyle='#050817';ctx.fillRect(0,0,900,600);stars.forEach(s=>{s.y+=.8;s.y%=600;ctx.fillStyle='#bdefff';ctx.fillRect(s.x,s.y,s.s,s.s)});rocks.forEach(o=>{o.y+=o.v+(keys['arrowup']?1.5:0);if(o.y>640){o.y=-30;o.x=Math.random()*900;score+=5}ctx.fillStyle='#7c3cff';ctx.shadowBlur=18;ctx.shadowColor='#ff3cac';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.shadowBlur=0;if(Math.hypot(o.x-x,o.y-y)<o.r+18){o.y=-30;o.x=Math.random()*900;lives--;if(lives<=0){run=false;scoreEl.textContent='☄️ '+score+' points'}}});if(keys['arrowleft']||keys['a'])x-=6;if(keys['arrowright']||keys['d'])x+=6;x=Math.max(25,Math.min(875,x));ctx.fillStyle='#00e5ff';ctx.shadowBlur=25;ctx.shadowColor='#00e5ff';ctx.beginPath();ctx.moveTo(x,y-25);ctx.lineTo(x-20,y+20);ctx.lineTo(x,y+12);ctx.lineTo(x+20,y+20);ctx.closePath();ctx.fill();ctx.shadowBlur=0;score++;scoreEl.textContent='Score '+score+' • ❤️ '+lives;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);cleanup=()=>{run=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)}
+}
+
+function rush(){
+title.textContent='🏎️ NEON RUSH';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour tourner • ↑ accélérer • ↓ freiner • 3 tours</div>';
+const c=g,ctx=c.getContext('2d');let keys={},running=true,carX=0,speed=70,offset=0,curve=0,score=0,lap=1,t=0;
+const traffic=Array.from({length:7},(_,i)=>({x:Math.random()*1.5-.75,z:i/8+.08,spd:.65+Math.random()*.35,col:['#ff3cac','#00e5ff','#ffd166','#7c3cff'][i%4]}));
+function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}addEventListener('keydown',kd);addEventListener('keyup',ku);
+function car(x,y,s,col){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=24;ctx.shadowColor=col;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-26,-48,52,96,11);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#10152d';ctx.beginPath();ctx.roundRect(-19,-34,38,25,7);ctx.fill();ctx.fillStyle='#dffbff';ctx.fillRect(-18,-28,36,6);ctx.fillStyle='#090b15';ctx.fillRect(-34,-34,7,22);ctx.fillRect(27,-34,7,22);ctx.fillRect(-34,15,7,22);ctx.fillRect(27,15,7,22);ctx.restore()}
+function frame(){if(!running)return;ctx.fillStyle='#080b1c';ctx.fillRect(0,0,900,600);let bg=ctx.createLinearGradient(0,0,0,600);bg.addColorStop(0,'#090d29');bg.addColorStop(1,'#15133b');ctx.fillStyle=bg;ctx.fillRect(0,0,900,600);curve=Math.sin(t*.012)*.72;
+ctx.fillStyle='#11131e';ctx.beginPath();ctx.moveTo(260,175);ctx.lineTo(640,175);ctx.lineTo(875,600);ctx.lineTo(25,600);ctx.closePath();ctx.fill();ctx.strokeStyle='#00e5ff';ctx.lineWidth=5;ctx.stroke();
+for(let i=0;i<20;i++){let d=((i*.06+offset/650)%1),yy=175+Math.pow(d,1.7)*425,cx=450+curve*d*d*170,w=4+30*d;ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(cx-w/2,yy,w,3+9*d)}
+for(let side of [-1,1])for(let i=0;i<16;i++){let d=((i*.08+offset/140)%1),yy=175+Math.pow(d,1.7)*425,cx=450+curve*d*d*170,half=190+250*d;ctx.fillStyle=i%2?'#ff3cac':'#00e5ff';ctx.fillRect(cx+side*half,yy,7,13+20*d)}
+traffic.forEach(v=>{v.z+=speed*.000075*v.spd;if(v.z>1.05){v.z=.04;v.x=Math.random()*1.5-.75;score+=80}let yy=180+Math.pow(v.z,1.7)*300,cx=450+curve*v.z*v.z*170+v.x*(75+250*v.z);car(cx,yy,.18+.48*v.z,v.col);if(v.z>.82&&Math.abs(cx-(450+carX*270))<34){speed=Math.max(20,speed-1.8);score=Math.max(0,score-2)}});
+if(keys['arrowleft']||keys['a'])carX-=.011*speed/80;if(keys['arrowright']||keys['d'])carX+=.011*speed/80;carX=Math.max(-.9,Math.min(.9,carX));if(keys['arrowup'])speed=Math.min(180,speed+1);else speed=Math.max(55,speed-.12);if(keys['arrowdown'])speed=Math.max(20,speed-2);car(450+carX*270,520,.88,'#7c3cff');score+=Math.floor(speed/100);offset+=speed*.02;t++;if(t%420===0){lap++;score+=400;if(lap>3){running=false;scoreEl.textContent='🏆 Victoire — '+score+' points'}}scoreEl.textContent='🏁 '+score+' • Tour '+Math.min(lap,3)+'/3 • '+Math.round(speed)+' km/h';if(running)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);cleanup=()=>{running=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)}
+}
+</script>
+</body>
+</html>
