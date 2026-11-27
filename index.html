@@ -15,9 +15,12 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 .community{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.big{padding:34px}.big h2{font-size:38px;margin:10px 0}.muted{color:#94a5ce;line-height:1.6}.footer{padding:35px 6%;border-top:1px solid rgba(255,255,255,.08);color:#6e7ea7;text-align:center}
 .modal{display:none;position:fixed;inset:0;background:rgba(2,3,12,.78);backdrop-filter:blur(10px);z-index:100;padding:25px}.modal.show{display:grid;place-items:center}.panel{width:min(980px,100%);height:min(720px,92vh);background:#090b20;border:1px solid rgba(0,229,255,.25);border-radius:20px;overflow:hidden;box-shadow:0 0 70px rgba(124,60,255,.2);position:relative}.close{position:absolute;right:15px;top:12px;z-index:5;border:0;background:rgba(0,0,0,.5);color:#fff;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}.game-head{height:60px;padding:16px 55px 12px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;color:#bdefff;font-weight:900}.game-wrap{height:calc(100% - 60px);position:relative}.game-wrap canvas{width:100%;height:100%;display:block;background:#080b1c}.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:999px;background:rgba(5,7,20,.75);color:#b9c9ff;font-size:12px;white-space:nowrap}.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,5,16,.22)}.start button{font-size:18px}.mobile{display:none}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.community{grid-template-columns:1fr}.navlinks{display:none}.mobile{display:block}.hero{min-height:570px}.hero h1{letter-spacing:-3px}.title{font-size:34px}}
+\n.race-hud{position:absolute;inset:0;pointer-events:none;z-index:5}.race-info{position:absolute;top:14px;left:16px;display:flex;gap:10px}.race-info b,.race-info span{background:rgba(5,8,25,.86);border:1px solid rgba(0,229,255,.35);padding:8px 12px;border-radius:10px;color:#dffbff;font-size:12px;backdrop-filter:blur(8px)}.minimap{position:absolute;top:14px;right:14px;width:180px;padding:7px;border:1px solid rgba(0,229,255,.35);border-radius:12px;background:rgba(5,8,25,.9);box-shadow:0 0 25px rgba(0,229,255,.16)}.minimap canvas{width:166px!important;height:112px!important;border-radius:7px}.minimap span{display:block;text-align:center;font-size:8px;letter-spacing:2px;color:#7fefff;margin-top:3px}.cockpit{position:absolute;left:0;right:0;bottom:0;height:145px;pointer-events:none;z-index:4}.dash{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:300px;height:76px;border:2px solid rgba(0,229,255,.35);border-radius:20px 20px 8px 8px;background:rgba(4,6,15,.93);display:flex;align-items:center;justify-content:space-around;box-shadow:0 -10px 40px rgba(0,0,0,.45)}.dashSpeed{text-align:center}.dashSpeed b{font-size:30px;color:#fff;text-shadow:0 0 18px #00e5ff}.dashSpeed small{display:block;color:#78cfff;font-size:8px;letter-spacing:2px}.rpm{font-size:8px;color:#8fb4d8;text-align:center}.rpm b{display:block;color:#ff3cac;font-size:22px}.gear{font-size:28px;font-weight:1000;color:#00e5ff}.wheel{position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);width:190px;height:190px;border:17px solid #11131d;border-radius:50%;box-shadow:0 0 0 3px #31354a,0 0 35px rgba(0,229,255,.18)}.wheel:before,.wheel:after{content:"";position:absolute;background:#11131d;width:17px;height:88px;left:50%;top:35px;transform:translateX(-50%);border-radius:10px}.wheel:after{transform:translateX(-50%) rotate(90deg)}.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#090b15;border:2px solid #2f3c59;color:#00e5ff;font-weight:900}.race-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(5,7,20,.78);color:#b9c9ff;font-size:10px;white-space:nowrap;z-index:6}.race-wrap{position:relative;width:100%;height:100%;overflow:hidden}.race-wrap canvas{width:100%!important;height:100%!important}@media(max-width:850px){.minimap{transform:scale(.75);transform-origin:top right}.cockpit{height:110px}.dash{transform:translateX(-50%) scale(.75)}.wheel{transform:translateX(-50%) scale(.65)}}\n
+.retro-race{position:relative;width:100%;height:100%;display:grid;place-items:center;background:#050914;overflow:hidden}.retro-race canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;background:#1197ee}.retro-help{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:700 11px monospace;color:#fff;background:rgba(0,0,0,.55);padding:5px 9px;white-space:nowrap;letter-spacing:.3px}
 </style>
 </head>
 <body>
+<div id="pseudoGate" style="position:fixed;inset:0;z-index:99999;background:rgba(3,5,18,.97);display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:min(420px,100%);padding:34px;border:1px solid rgba(0,229,255,.55);border-radius:18px;background:rgba(10,12,35,.98);box-shadow:0 0 45px rgba(0,229,255,.18);text-align:center"><div style="font-size:30px;font-weight:900;color:#fff;letter-spacing:2px;text-shadow:0 0 18px #ff3cac">NEONVERSE</div><div style="margin:12px 0 22px;color:#bdefff;font-weight:700">CHOISIS TON PSEUDO</div><input id="pseudoInput" maxlength="16" autocomplete="off" placeholder="Ton pseudo..." style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:10px;border:1px solid #00e5ff;background:#070b20;color:#fff;outline:none;font-size:16px;text-align:center"><button id="pseudoBtn" style="margin-top:14px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#ff3cac,#00e5ff);color:#fff;font-weight:900;letter-spacing:1px;cursor:pointer">JOUER</button><div id="pseudoError" style="display:none;margin-top:10px;color:#ff6b9f;font-size:13px">Entre un pseudo pour continuer.</div></div></div>
 <nav class="nav"><a class="logo" href="#home">NEON<span>VERSE</span></a><div class="navlinks"><a href="#games">Jeux</a><a href="#ranking">Classement</a><a href="#community">Communauté</a></div><a class="btn" href="#games">Jouer maintenant</a></nav>
 
 <header class="hero" id="home">
@@ -28,27 +31,39 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 <section id="games"><div class="eyebrow">ARCADE NEON</div><h2 class="title">Jeux à l'affiche</h2>
 <div class="grid">
 <article class="card"><div class="game-art">🎯</div><span class="tag">RÉFLEXES • 30 SEC</span><h3>Cyber Arena</h3><p>Touche les cibles néon le plus vite possible et établis ton meilleur score.</p><button class="btn play" onclick="openGame('arena')">JOUER</button></article>
-<article class="card"><div class="game-art">🚀</div><span class="tag">SURVIE • ARCADE</span><h3>Starfall</h3><p>Traverse une pluie de météores, esquive les obstacles et survis le plus longtemps possible.</p><button class="btn play" onclick="openGame('star')">JOUER</button></article>
-<article class="card"><div class="game-art">🏎️</div><span class="tag">COURSE • 3 TOURS</span><h3>Neon Rush</h3><p>Prends le volant d'une voiture de course sur un circuit futuriste et signe le meilleur chrono.</p><button class="btn play" onclick="openGame('rush')">JOUER</button></article>
+<article class="card"><div class="game-art">☄️</div><span class="tag">SURVIE • ARCADE</span><h3>Starfall</h3><p>Traverse une pluie de météorites, esquive les rochers et survis le plus longtemps possible.</p><button class="btn play" onclick="openGame('star')">JOUER</button></article>
+
 </div></section>
 
 <section id="ranking"><div class="eyebrow">TOP PLAYERS</div><h2 class="title">Classement</h2><div class="card">
-<div class="leader"><div class="rank">1</div><div class="avatar">NX</div><div class="name">NEXUS</div><div class="points">98 420 XP</div></div>
-<div class="leader"><div class="rank">2</div><div class="avatar">V</div><div class="name">VOLT</div><div class="points">91 780 XP</div></div>
-<div class="leader"><div class="rank">3</div><div class="avatar">Z</div><div class="name">ZENITH</div><div class="points">87 340 XP</div></div>
-<div class="leader"><div class="rank">4</div><div class="avatar">PX</div><div class="name">PHANTOMX</div><div class="points">79 610 XP</div></div>
+<div id="leaderboard"><div class="leader"><div class="name">Chargement du classement…</div></div></div>
 </div></section>
 
-<section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">LIVE</div><h3>Serveur NEONVERSE</h3><p class="muted">🎮 1 248 joueurs en ligne<br>🔥 324 parties en cours<br>🏆 8 912 records enregistrés</p></div></div></section>
+<section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">INFO</div><h3>Serveur NEONVERSE</h3><p class="muted">🎮 Statistiques en ligne : bientôt<br>🔥 Parties jouées : bientôt<br>🏆 Records : bientôt</p></div></div></section>
 
 <footer class="footer">© 2026 NEONVERSE — PLAY. COMPETE. DOMINATE.</footer>
 
 <div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeGame()">✕</button><div class="game-head"><span id="gameTitle">Jeu</span><span id="gameScore">0</span></div><div class="game-wrap" id="gameArea"></div></div></div>
 
 <script>
+/* Configure these two public Supabase values for shared real-time stats. */
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const dbReady = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
+const supabase = dbReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+window.neonversePseudo = '';
+const gate=document.getElementById('pseudoGate'), input=document.getElementById('pseudoInput'), btn=document.getElementById('pseudoBtn'), err=document.getElementById('pseudoError');
+function enterNeonverse(){const pseudo=input.value.trim().replace(/\s+/g,' '); if(!pseudo){err.style.display='block';return;} window.neonversePseudo=pseudo; gate.style.display='none'; if(dbReady) registerPlayer(pseudo);}
+btn.addEventListener('click',enterNeonverse); input.addEventListener('keydown',e=>{if(e.key==='Enter')enterNeonverse();}); input.focus();
+async function registerPlayer(pseudo){try{let {data:p}=await supabase.from('profiles').select('id').eq('pseudo',pseudo).maybeSingle(); if(!p){const ins=await supabase.from('profiles').insert({pseudo}).select('id').single(); p=ins.data;} if(p){window.neonversePlayerId=p.id; await supabase.from('presence').upsert({user_id:p.id,last_seen:new Date().toISOString()});}}catch(e){console.warn('Supabase:',e.message)}}
+async function saveStarfallScore(score){if(!dbReady||!window.neonversePlayerId)return; try{await supabase.from('games').insert({game:'starfall',player_id:window.neonversePlayerId,score});await supabase.from('scores').insert({game:'starfall',player_id:window.neonversePlayerId,pseudo:window.neonversePseudo,score});refreshLiveStats();}catch(e){console.warn('Score:',e.message)}}
+async function refreshLiveStats(){if(!dbReady)return;try{const [p,g,r,l]=await Promise.all([supabase.from('profiles').select('id',{count:'exact',head:true}),supabase.from('games').select('id',{count:'exact',head:true}),supabase.from('scores').select('id',{count:'exact',head:true}),supabase.from('presence').select('user_id',{count:'exact',head:true}).gt('last_seen',new Date(Date.now()-120000).toISOString())]); document.getElementById('communityPlayers').textContent=(p.count||0).toLocaleString('fr-FR');document.getElementById('communityGames').textContent=(g.count||0).toLocaleString('fr-FR');document.getElementById('communityRecords').textContent=(r.count||0).toLocaleString('fr-FR'); const q=await supabase.from('scores').select('pseudo,score').eq('game','starfall').order('score',{ascending:false}).limit(10); const box=document.getElementById('leaderboard');box.innerHTML=(q.data||[]).map((x,i)=>`<div class="leader"><div class="rank">${i+1}</div><div class="avatar">${(x.pseudo||'?').slice(0,2).toUpperCase()}</div><div class="name">${x.pseudo||'Joueur'}</div><div class="points">${Number(x.score||0).toLocaleString('fr-FR')} pts</div></div>`).join('')||'<div class="leader"><div class="name">Aucun score pour le moment.</div></div>';}catch(e){console.warn('Stats:',e.message)}}
+refreshLiveStats();
+</script>
+<script>
 const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle'),scoreEl=document.getElementById('gameScore');
 let cleanup=()=>{};
-function openGame(type){cleanup();modal.classList.add('show'); if(type==='arena')arena();if(type==='star')star();if(type==='rush')rush()}
+function openGame(type){cleanup();modal.classList.add('show'); if(type==='arena')arena();if(type==='star')star()}
 function closeGame(){cleanup();modal.classList.remove('show');area.innerHTML=''}
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
 
@@ -62,29 +77,124 @@ targetNew();draw();timer=setInterval(()=>{time--;scoreEl.textContent='Score '+sc
 }
 
 function star(){
-title.textContent='🚀 STARFALL';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour déplacer • ↑ pour accélérer</div>';
-const c=g,ctx=c.getContext('2d');let keys={},x=450,y=520,score=0,lives=3,run=true,stars=[],rocks=[];
-for(let i=0;i<65;i++)stars.push({x:Math.random()*900,y:Math.random()*600,s:1+Math.random()*2});
-for(let i=0;i<8;i++)rocks.push({x:Math.random()*900,y:-Math.random()*600,r:15+Math.random()*22,v:2+Math.random()*3});
-function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}addEventListener('keydown',kd);addEventListener('keyup',ku);
-function frame(){if(!run)return;ctx.fillStyle='#050817';ctx.fillRect(0,0,900,600);stars.forEach(s=>{s.y+=.8;s.y%=600;ctx.fillStyle='#bdefff';ctx.fillRect(s.x,s.y,s.s,s.s)});rocks.forEach(o=>{o.y+=o.v+(keys['arrowup']?1.5:0);if(o.y>640){o.y=-30;o.x=Math.random()*900;score+=5}ctx.fillStyle='#7c3cff';ctx.shadowBlur=18;ctx.shadowColor='#ff3cac';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.shadowBlur=0;if(Math.hypot(o.x-x,o.y-y)<o.r+18){o.y=-30;o.x=Math.random()*900;lives--;if(lives<=0){run=false;scoreEl.textContent='☄️ '+score+' points'}}});if(keys['arrowleft']||keys['a'])x-=6;if(keys['arrowright']||keys['d'])x+=6;x=Math.max(25,Math.min(875,x));ctx.fillStyle='#00e5ff';ctx.shadowBlur=25;ctx.shadowColor='#00e5ff';ctx.beginPath();ctx.moveTo(x,y-25);ctx.lineTo(x-20,y+20);ctx.lineTo(x,y+12);ctx.lineTo(x+20,y+20);ctx.closePath();ctx.fill();ctx.shadowBlur=0;score++;scoreEl.textContent='Score '+score+' • ❤️ '+lives;requestAnimationFrame(frame)}
-requestAnimationFrame(frame);cleanup=()=>{run=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)}
+title.textContent='🚀 STARFALL';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour déplacer • Survis aux vagues !</div>';
+const c=g,ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+let keys={},x=450,y=520,score=0,lives=3,run=true,rocks=[],wave=1,passed=0,waveTimer=0,waveBanner=240,gameOver=false;const playerName=(window.neonversePseudo||'PLAYER');
+const stars=[];for(let i=0;i<55;i++)stars.push({x:(i*83)%900,y:(i*137)%600,size:i%3+1,bright:i%4===0});
+function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}
+addEventListener('keydown',kd);addEventListener('keyup',ku);
+
+function speedBase(){return 2.0 + (wave-1)*0.42 + Math.min(score/900,3.2)}
+function spawnMeteor(o,initial=false){
+  const side=Math.random()<.5;
+  o.x=70+Math.random()*760;
+  o.y=initial ? -80-Math.random()*500 : -70-Math.random()*180;
+  o.size=18+Math.random()*12;
+  o.v=speedBase()*(0.78+Math.random()*.42);
+}
+function makeWave(){
+  const count=Math.min(3+wave,8);
+  rocks=[];
+  for(let i=0;i<count;i++){let o={};spawnMeteor(o,true);o.y-=i*75;rocks.push(o)}
+}
+function pixelMeteor(o){
+  const r=o.size,x0=Math.round(o.x),y0=Math.round(o.y);
+  // Traînée AU-DESSUS de la météorite : elle donne l'impression qu'elle tombe du ciel.
+  ctx.fillStyle='#ff3215';ctx.beginPath();
+  ctx.moveTo(x0-r*.55,y0-r*.45);ctx.lineTo(x0-r*1.25,y0-r*2.15);ctx.lineTo(x0-r*.65,y0-r*1.85);
+  ctx.lineTo(x0-r*.15,y0-r*3.35);ctx.lineTo(x0+r*.05,y0-r*2.0);ctx.lineTo(x0+r*.55,y0-r*2.65);
+  ctx.lineTo(x0+r*.38,y0-r*.75);ctx.lineTo(x0+r*.7,y0-r*.45);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ff9f1c';ctx.beginPath();
+  ctx.moveTo(x0-r*.42,y0-r*.55);ctx.lineTo(x0-r*.78,y0-r*1.65);ctx.lineTo(x0-r*.3,y0-r*1.45);
+  ctx.lineTo(x0-r*.05,y0-r*2.7);ctx.lineTo(x0+r*.15,y0-r*1.5);ctx.lineTo(x0+r*.38,y0-r*2.0);
+  ctx.lineTo(x0+r*.25,y0-r*.65);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffe45c';ctx.beginPath();
+  ctx.moveTo(x0-r*.3,y0-r*.62);ctx.lineTo(x0-r*.43,y0-r*1.3);ctx.lineTo(x0-r*.12,y0-r*1.12);
+  ctx.lineTo(x0,y0-r*2.0);ctx.lineTo(x0+r*.18,y0-r*1.18);ctx.lineTo(x0+r*.22,y0-r*.55);ctx.closePath();ctx.fill();
+  // Roche pixelisée
+  ctx.fillStyle='#171313';ctx.beginPath();ctx.moveTo(x0-r*.9,y0-r*.2);ctx.lineTo(x0-r*.55,y0-r*.85);ctx.lineTo(x0+r*.15,y0-r);ctx.lineTo(x0+r*.78,y0-r*.62);ctx.lineTo(x0+r,y0);ctx.lineTo(x0+r*.58,y0+r*.7);ctx.lineTo(x0-r*.1,y0+r*.9);ctx.lineTo(x0-r*.82,y0+r*.55);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#9b542f';ctx.beginPath();ctx.moveTo(x0-r*.7,y0-r*.15);ctx.lineTo(x0-r*.42,y0-r*.63);ctx.lineTo(x0+r*.12,y0-r*.72);ctx.lineTo(x0+r*.62,y0-r*.4);ctx.lineTo(x0+r*.72,y0+r*.05);ctx.lineTo(x0+r*.42,y0+r*.55);ctx.lineTo(x0-r*.12,y0+r*.68);ctx.lineTo(x0-r*.65,y0+r*.38);ctx.closePath();ctx.fill();
+  // Cratères
+  const craters=[[-.35,-.05,.14],[.2,.32,.11],[.4,-.35,.1]];
+  for(const [dx,dy,sz] of craters){let cx=x0+dx*r,cy=y0+dy*r,cr=r*sz;ctx.fillStyle='#4b2925';ctx.fillRect(Math.round(cx-cr),Math.round(cy-cr),Math.max(4,Math.round(cr*2)),Math.max(4,Math.round(cr*2)));ctx.fillStyle='#d27a3c';ctx.fillRect(Math.round(cx-cr*.45),Math.round(cy-cr*.45),Math.max(2,Math.round(cr)),Math.max(2,Math.round(cr)));}
+}
+function drawHUD(){
+  ctx.fillStyle='rgba(4,7,20,.78)';ctx.fillRect(15,15,250,86);ctx.fillStyle='#fff';ctx.font='900 22px Arial';ctx.fillText('VAGUE '+wave,28,43);
+  ctx.font='700 14px Arial';ctx.fillStyle='#bdefff';ctx.fillText('SCORE  '+score,28,66);ctx.fillText('VITESSE  '+speedBase().toFixed(1),28,87);
+  ctx.fillStyle='rgba(4,7,20,.78)';ctx.fillRect(750,15,135,42);ctx.fillStyle='#fff';ctx.font='900 15px Arial';ctx.fillText('❤️ '+lives,770,42);
+}
+function nextWave(){wave++;waveTimer=0;waveBanner=240;makeWave()}
+makeWave();
+function frame(){
+ if(!run)return;
+ ctx.fillStyle='#050817';ctx.fillRect(0,0,900,600);
+ for(const st of stars){ctx.fillStyle=st.bright?'#fff':'#bdefff';ctx.fillRect(st.x,st.y,st.size,st.size)}
+ if(gameOver){
+   ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(0,0,900,600);
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.shadowBlur=30;ctx.shadowColor='#ff3cac';ctx.fillStyle='#ff3cac';
+   ctx.font='900 60px Arial';ctx.fillText('GAME OVER',450,265);
+   ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='800 25px Arial';ctx.fillText(playerName,450,315);
+   ctx.fillStyle='#00e5ff';ctx.font='800 22px Arial';ctx.fillText('SCORE '+score,450,355);
+   ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='600 15px Arial';ctx.fillText('ÉCHAP POUR QUITTER',450,405);
+   ctx.textAlign='left';ctx.textBaseline='alphabetic';
+   scoreEl.textContent='GAME OVER • '+score+' points';
+   return;
+ }
+ if(waveBanner>0){
+   // La partie est totalement figée pendant les 4 secondes d'annonce.
+   const playerSpeed=0;
+   ctx.fillStyle='#00e5ff';ctx.shadowBlur=18;ctx.shadowColor='#00e5ff';
+   ctx.beginPath();ctx.moveTo(x,y-25);ctx.lineTo(x-20,y+20);ctx.lineTo(x,y+12);ctx.lineTo(x+20,y+20);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
+   drawHUD();
+   ctx.save();ctx.fillStyle='rgba(0,0,0,.42)';ctx.fillRect(0,0,900,600);
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.shadowBlur=28;ctx.shadowColor='#00e5ff';ctx.fillStyle='#fff';ctx.font='900 58px Arial';ctx.fillText('VAGUE '+wave,450,300);
+   ctx.shadowBlur=0;ctx.fillStyle='#bdefff';ctx.font='700 18px Arial';ctx.fillText('PRÉPARE-TOI...',450,345);
+   ctx.restore();
+   scoreEl.textContent='Score '+score+' • ❤️ '+lives+' • Vague '+wave;
+   waveBanner--;
+   requestAnimationFrame(frame);
+   return;
+ }
+ const playerSpeed=5.5+Math.min(wave*.15,2);
+ if(keys['arrowleft']||keys['a'])x-=playerSpeed;if(keys['arrowright']||keys['d'])x+=playerSpeed;x=Math.max(25,Math.min(875,x));
+ let clearedThisFrame=0;
+ rocks.forEach(o=>{
+   o.y+=o.v*(1+Math.min(score/1500,.55));
+   if(o.y>650){score+=10+wave*2;passed++;clearedThisFrame++;spawnMeteor(o);}
+   pixelMeteor(o);
+   if(Math.hypot(o.x-x,o.y-y)<o.size+18){
+      lives--;score=Math.max(0,score-20);spawnMeteor(o);
+      if(lives<=0){gameOver=true;run=false;}
+   }
+ });
+ waveTimer += 1/60;
+ // Les vagues durent plus longtemps : environ 20 s au minimum, puis encore un peu plus loin.
+ const waveDuration = Math.min(20 + (wave-1)*1.5, 35);
+ if(waveTimer>=waveDuration){passed=0;nextWave()}
+ // joueur
+ ctx.fillStyle='#00e5ff';ctx.shadowBlur=18;ctx.shadowColor='#00e5ff';ctx.beginPath();ctx.moveTo(x,y-25);ctx.lineTo(x-20,y+20);ctx.lineTo(x,y+12);ctx.lineTo(x+20,y+20);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
+ drawHUD();
+ if(gameOver){
+   ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(0,0,900,600);
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.shadowBlur=30;ctx.shadowColor='#ff3cac';ctx.fillStyle='#ff3cac';
+   ctx.font='900 60px Arial';ctx.fillText('GAME OVER',450,265);
+   ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='800 25px Arial';ctx.fillText(playerName,450,315);
+   ctx.fillStyle='#00e5ff';ctx.font='800 22px Arial';ctx.fillText('SCORE '+score,450,355);
+   ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='600 15px Arial';ctx.fillText('ÉCHAP POUR QUITTER',450,405);
+   ctx.textAlign='left';ctx.textBaseline='alphabetic';
+   scoreEl.textContent='GAME OVER • '+score+' points';
+   return;
+ }
+ scoreEl.textContent='Score '+score+' • ❤️ '+lives+' • Vague '+wave;
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+cleanup=()=>{run=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)}
 }
 
-function rush(){
-title.textContent='🏎️ NEON RUSH';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour tourner • ↑ accélérer • ↓ freiner • 3 tours</div>';
-const c=g,ctx=c.getContext('2d');let keys={},running=true,carX=0,speed=70,offset=0,curve=0,score=0,lap=1,t=0;
-const traffic=Array.from({length:7},(_,i)=>({x:Math.random()*1.5-.75,z:i/8+.08,spd:.65+Math.random()*.35,col:['#ff3cac','#00e5ff','#ffd166','#7c3cff'][i%4]}));
-function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}addEventListener('keydown',kd);addEventListener('keyup',ku);
-function car(x,y,s,col){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=24;ctx.shadowColor=col;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-26,-48,52,96,11);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#10152d';ctx.beginPath();ctx.roundRect(-19,-34,38,25,7);ctx.fill();ctx.fillStyle='#dffbff';ctx.fillRect(-18,-28,36,6);ctx.fillStyle='#090b15';ctx.fillRect(-34,-34,7,22);ctx.fillRect(27,-34,7,22);ctx.fillRect(-34,15,7,22);ctx.fillRect(27,15,7,22);ctx.restore()}
-function frame(){if(!running)return;ctx.fillStyle='#080b1c';ctx.fillRect(0,0,900,600);let bg=ctx.createLinearGradient(0,0,0,600);bg.addColorStop(0,'#090d29');bg.addColorStop(1,'#15133b');ctx.fillStyle=bg;ctx.fillRect(0,0,900,600);curve=Math.sin(t*.012)*.72;
-ctx.fillStyle='#11131e';ctx.beginPath();ctx.moveTo(260,175);ctx.lineTo(640,175);ctx.lineTo(875,600);ctx.lineTo(25,600);ctx.closePath();ctx.fill();ctx.strokeStyle='#00e5ff';ctx.lineWidth=5;ctx.stroke();
-for(let i=0;i<20;i++){let d=((i*.06+offset/650)%1),yy=175+Math.pow(d,1.7)*425,cx=450+curve*d*d*170,w=4+30*d;ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(cx-w/2,yy,w,3+9*d)}
-for(let side of [-1,1])for(let i=0;i<16;i++){let d=((i*.08+offset/140)%1),yy=175+Math.pow(d,1.7)*425,cx=450+curve*d*d*170,half=190+250*d;ctx.fillStyle=i%2?'#ff3cac':'#00e5ff';ctx.fillRect(cx+side*half,yy,7,13+20*d)}
-traffic.forEach(v=>{v.z+=speed*.000075*v.spd;if(v.z>1.05){v.z=.04;v.x=Math.random()*1.5-.75;score+=80}let yy=180+Math.pow(v.z,1.7)*300,cx=450+curve*v.z*v.z*170+v.x*(75+250*v.z);car(cx,yy,.18+.48*v.z,v.col);if(v.z>.82&&Math.abs(cx-(450+carX*270))<34){speed=Math.max(20,speed-1.8);score=Math.max(0,score-2)}});
-if(keys['arrowleft']||keys['a'])carX-=.011*speed/80;if(keys['arrowright']||keys['d'])carX+=.011*speed/80;carX=Math.max(-.9,Math.min(.9,carX));if(keys['arrowup'])speed=Math.min(180,speed+1);else speed=Math.max(55,speed-.12);if(keys['arrowdown'])speed=Math.max(20,speed-2);car(450+carX*270,520,.88,'#7c3cff');score+=Math.floor(speed/100);offset+=speed*.02;t++;if(t%420===0){lap++;score+=400;if(lap>3){running=false;scoreEl.textContent='🏆 Victoire — '+score+' points'}}scoreEl.textContent='🏁 '+score+' • Tour '+Math.min(lap,3)+'/3 • '+Math.round(speed)+' km/h';if(running)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);cleanup=()=>{running=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)}
-}
 </script>
 </body>
 </html>
