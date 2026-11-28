@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -66,6 +65,7 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 .real-flag.ma{background:#c1272d}.real-flag.ma:before{content:'★';color:#006233;font-size:72px;left:118px;top:50px}.real-flag.tr{background:#e30a17}.real-flag.tr:before{content:'☾';color:#fff;font-size:70px;left:105px;top:50px}.real-flag.tr:after{content:'★';color:#fff;font-size:32px;left:165px;top:76px}
 @media(max-width:600px){.real-flag{width:240px;height:150px}.real-flag.ca:after{left:94px;top:36px}.real-flag.jp:before{inset:24% 40%}.real-flag.cn:before{left:18px}.real-flag.br:before{left:28px;top:15px;width:184px;height:120px}.real-flag.br:after{left:73px;top:46px;width:94px;height:58px}.real-flag.ma:before{left:92px;top:35px}.real-flag.tr:before{left:83px;top:35px}.real-flag.tr:after{left:132px;top:53px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="pseudoGate" style="position:fixed;inset:0;z-index:99999;background:rgba(3,5,18,.96);display:flex;align-items:center;justify-content:center;padding:20px">
@@ -102,19 +102,27 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 <article class="card"><div class="game-art">🏳️</div><span class="tag">QUIZ • DRAPEAUX</span><h3>Reconnais les drapeaux</h3><p>Observe le drapeau et trouve à quel pays il appartient.</p><button class="btn play" onclick="openGame('flags')">JOUER</button></article>
 </div></section>
 
-<section id="ranking"><div class="eyebrow">TOP PLAYERS</div><h2 class="title">Classement</h2><div class="card">
-<div class="leader"><div class="rank">1</div><div class="avatar">NX</div><div class="name">NEXUS</div><div class="points">98 420 XP</div></div>
-<div class="leader"><div class="rank">2</div><div class="avatar">V</div><div class="name">VOLT</div><div class="points">91 780 XP</div></div>
-<div class="leader"><div class="rank">3</div><div class="avatar">Z</div><div class="name">ZENITH</div><div class="points">87 340 XP</div></div>
-<div class="leader"><div class="rank">4</div><div class="avatar">PX</div><div class="name">PHANTOMX</div><div class="points">79 610 XP</div></div>
+<section id="ranking"><div class="eyebrow">TOP PLAYERS • LIVE</div><h2 class="title">Classement en direct</h2><div class="card">
+<div id="liveLeaderboard"><div class="leader"><div class="name">Chargement du classement…</div></div></div>
 </div></section>
 
-<section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">LIVE</div><h3>Serveur NEONVERSE</h3><p class="muted">🎮 1 248 joueurs en ligne<br>🔥 324 parties en cours<br>🏆 8 912 records enregistrés</p></div></div></section>
+<section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">LIVE</div><h3>Serveur NEONVERSE</h3><p class="muted" id="liveStats">Chargement des statistiques en direct…</p></div></div></section>
 
 <footer class="footer">© 2026 NEONVERSE — PLAY. COMPETE. DOMINATE.</footer>
 
 <div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeGame()">✕</button><div class="game-head"><span id="gameTitle">Jeu</span><span id="gameScore">0</span></div><div class="game-wrap" id="gameArea"></div></div></div>
 
+<script id="neonverse-live">
+const SUPABASE_URL='https://alfzlgbbfefvyttllqey.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_q8pAFxBxKE_JNBXVYzhYTw_-W3vLlAe';
+const liveDbReady=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&window.supabase;
+const liveDb=liveDbReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+async function submitLiveScore(game,score,extra={}){if(!liveDb)return;if(!window.neonversePseudo)return;try{await liveDb.from('neon_scores').insert({pseudo:String(window.neonversePseudo).slice(0,16),game,score:Number(score)||0,extra});}catch(e){console.warn('Live score unavailable',e);}}
+async function loadLiveStats(){const board=document.getElementById('liveLeaderboard'),stats=document.getElementById('liveStats');if(!board||!stats)return;if(!liveDb){board.innerHTML='<div class="leader"><div class="name">Classement live indisponible</div></div>';stats.textContent='Connexion Supabase non configurée.';return;}try{const {data,error}=await liveDb.from('neon_scores').select('pseudo,score,game,created_at');if(error)throw error;const totals={};const games=new Set();(data||[]).forEach(r=>{const p=String(r.pseudo||'PLAYER');totals[p]=(totals[p]||0)+(Number(r.score)||0);games.add(r.game)});const top=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);board.innerHTML=top.length?top.map(([p,pts],i)=>`<div class="leader"><div class="rank">${i+1}</div><div class="avatar">${escapeHtmlLive(p.slice(0,2).toUpperCase())}</div><div class="name">${escapeHtmlLive(p)}</div><div class="points">${pts.toLocaleString('fr-FR')} XP</div></div>`).join(''):'<div class="leader"><div class="name">Aucun score pour le moment.</div></div>';stats.innerHTML=`🎮 ${Object.keys(totals).length} joueur(s) enregistré(s)<br>🔥 ${games.size} jeu(x) avec des scores<br>🏆 ${top.length?top[0][1].toLocaleString('fr-FR'):'0'} XP pour le meilleur joueur`; }catch(e){console.warn('Live stats unavailable',e);stats.textContent='Impossible de charger les statistiques en direct.';}}
+function escapeHtmlLive(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+let liveChannel=null;function startLiveRealtime(){if(!liveDb)return;liveChannel=liveDb.channel('neonverse-live-scores').on('postgres_changes',{event:'*',schema:'public',table:'neon_scores'},()=>loadLiveStats()).subscribe();}
+window.addEventListener('load',()=>{loadLiveStats();startLiveRealtime();});
+</script>
 <script>
 const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle'),scoreEl=document.getElementById('gameScore');
 let cleanup=()=>{};
@@ -186,7 +194,7 @@ function draw(){ctx.fillStyle='#080b1c';ctx.fillRect(0,0,900,600);for(let i=0;i<
  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--;ctx.fillStyle=weapon.color;ctx.globalAlpha=Math.max(0,p.life/18);ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1});particles=particles.filter(p=>p.life>0);drawTarget(target);drawCrosshair();drawWeapon();drawHUD();if(active)requestAnimationFrame(draw)}
 const key=e=>{if(e.key.toLowerCase()==='r')reload()};window.addEventListener('keydown',key);c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();aimX=(e.clientX-r.left)*900/r.width;aimY=(e.clientY-r.top)*600/r.height});c.addEventListener('click',shoot);c.addEventListener('touchstart',e=>{if(e.touches.length){const t=e.touches[0],r=c.getBoundingClientRect();aimX=(t.clientX-r.left)*900/r.width;aimY=(t.clientY-r.top)*600/r.height;shoot(t)}},{passive:true});
 let timer=setInterval(()=>{if(!active)return;time--;if(time<=0){time=0;active=false;clearInterval(timer);showArenaResult()}},1000);
-function showArenaResult(){let pseudo=(window.neonversePseudo||'');let saved=JSON.parse(localStorage.getItem('neonArenaScores')||'[]');saved.push({pseudo,score,hits,date:Date.now()});saved.sort((a,b)=>b.score-a.score);saved=saved.slice(0,20);localStorage.setItem('neonArenaScores',JSON.stringify(saved));let rank=saved.findIndex(x=>x.pseudo===pseudo&&x.score===score&&x.hits===hits)+1;area.innerHTML=`<div class="arena-result"><div class="result-kicker">CYBER ARENA</div><div class="result-pseudo">${pseudo}</div><div class="result-stats"><div><span>CIBLES</span><strong>${hits}</strong></div><div><span>SCORE</span><strong>${score}</strong></div><div><span>CLASSEMENT</span><strong>#${rank}</strong></div></div><div class="result-list"><div class="result-title">CLASSEMENT</div>${saved.slice(0,5).map((x,i)=>`<div class="result-row"><span>#${i+1} ${x.pseudo}</span><b>${x.score} pts</b></div>`).join('')}</div><button class="btn arena-replay" id="arenaReplay">🔄 REJOUER</button><div class="result-help">ÉCHAP POUR QUITTER</div></div>`;document.getElementById('arenaReplay').onclick=()=>arena()}
+function showArenaResult(){let pseudo=(window.neonversePseudo||'');submitLiveScore('Cyber Arena',score,{hits});let saved=JSON.parse(localStorage.getItem('neonArenaScores')||'[]');saved.push({pseudo,score,hits,date:Date.now()});saved.sort((a,b)=>b.score-a.score);saved=saved.slice(0,20);localStorage.setItem('neonArenaScores',JSON.stringify(saved));let rank=saved.findIndex(x=>x.pseudo===pseudo&&x.score===score&&x.hits===hits)+1;area.innerHTML=`<div class="arena-result"><div class="result-kicker">CYBER ARENA</div><div class="result-pseudo">${pseudo}</div><div class="result-stats"><div><span>CIBLES</span><strong>${hits}</strong></div><div><span>SCORE</span><strong>${score}</strong></div><div><span>CLASSEMENT</span><strong>#${rank}</strong></div></div><div class="result-list"><div class="result-title">CLASSEMENT</div>${saved.slice(0,5).map((x,i)=>`<div class="result-row"><span>#${i+1} ${x.pseudo}</span><b>${x.score} pts</b></div>`).join('')}</div><button class="btn arena-replay" id="arenaReplay">🔄 REJOUER</button><div class="result-help">ÉCHAP POUR QUITTER</div></div>`;document.getElementById('arenaReplay').onclick=()=>arena()}
 draw();cleanup=()=>{active=false;clearInterval(timer);window.removeEventListener('keydown',key)}
 }
 function tic(){
