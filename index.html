@@ -25,6 +25,33 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 
 .real-flag{width:min(360px,85vw);aspect-ratio:3/2;margin:16px auto 8px;border-radius:8px;overflow:hidden;background:#111;box-shadow:0 0 24px rgba(0,229,255,.25),0 0 0 1px rgba(255,255,255,.15)}
 .real-flag img{display:block;width:100%;height:100%;object-fit:fill}
+
+.game-rankings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto}.game-ranking{min-height:220px}.game-ranking h3{margin:10px 0 16px}.game-ranking .leader{margin-bottom:8px}.game-ranking .leader:last-child{margin-bottom:0}@media(max-width:760px){.game-rankings{grid-template-columns:1fr}}
+
+.snake-shell{width:min(720px,94vw);height:100%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box}.snake-top{width:min(560px,92vw);display:flex;justify-content:space-between;align-items:center;gap:14px;color:#fff}.snake-top b{display:block;color:#00e5ff;letter-spacing:1px}.snake-top span{display:block;color:#8e9abb;font-size:12px;margin-top:3px}.snake-score{color:#8e9abb;font-size:12px;letter-spacing:1px}.snake-score strong{color:#ff3cac;font-size:18px}.snake-shell canvas{width:min(560px,88vw);height:auto;max-height:68vh;aspect-ratio:1/1;border:1px solid rgba(0,229,255,.28);border-radius:14px;box-shadow:0 0 30px rgba(0,229,255,.12);background:#040818}.snake-help{font-size:11px;color:#7180a3;text-align:center} .snake-result{
+ position:fixed !important;
+ left:0 !important;
+ top:0 !important;
+ right:0 !important;
+ bottom:0 !important;
+ width:100vw !important;
+ height:100vh !important;
+ min-height:100vh !important;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ box-sizing:border-box;
+ overflow:auto;
+ z-index:99999;
+ margin:0 !important;
+}.snake-result .result-kicker{color:#00e5ff;letter-spacing:4px;font-weight:800}.snake-result h2{font-size:46px;margin:12px 0}.snake-result p{color:#dce4ff}.snake-result strong{color:#ff3cac}.result-actions{display:flex;gap:12px;margin-top:18px}.btn.secondary{background:transparent;border-color:rgba(255,255,255,.2)}@media(max-width:600px){.snake-top{width:88vw}.snake-result{min-height:430px}.snake-result h2{font-size:34px}}
+
+.snake-touch{display:flex;flex-direction:column;align-items:center;gap:4px}.snake-touch>div{display:flex;gap:4px}.snake-touch button{width:42px;height:34px;border:1px solid rgba(0,229,255,.35);border-radius:9px;background:rgba(8,15,35,.9);color:#dffcff;font-weight:900;touch-action:manipulation}.snake-touch button:active{background:rgba(0,229,255,.2)}
+.snake-result{min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box;overflow:auto}.snake-player{font-size:25px;font-weight:900;color:#fff;margin:3px 0 2px}.snake-final-score{font-size:48px;font-weight:1000;color:#ff3cac;text-shadow:0 0 22px rgba(255,60,172,.4);line-height:1}.snake-final-score span{font-size:13px;color:#9da8c7;letter-spacing:2px}.snake-ranking{width:min(560px,92vw);margin:18px auto 8px;padding:12px 14px;border:1px solid rgba(0,229,255,.2);border-radius:14px;background:rgba(5,9,26,.65)}.snake-ranking .result-title{margin-bottom:5px}.snake-ranking .result-row{border-bottom:1px solid rgba(255,255,255,.06);padding:7px 5px}.snake-ranking .result-row:last-child{border-bottom:0}.snake-ranking .result-row.me{background:rgba(0,229,255,.08);border-radius:8px}.snake-place{margin:5px 0;color:#00e5ff;font-size:12px;font-weight:900;letter-spacing:2px}.snake-result .result-actions{margin-top:12px}.snake-result h2{font-size:38px;margin:6px 0}.snake-result .result-kicker{font-size:12px;letter-spacing:4px}@media(max-width:600px){.snake-shell{gap:7px;padding:8px}.snake-top{width:90vw}.snake-top span{font-size:10px}.snake-shell canvas{width:min(88vw,430px);max-height:58vh}.snake-touch button{width:40px;height:32px}.snake-result{padding:10px}.snake-final-score{font-size:40px}.snake-ranking{max-height:230px;overflow:auto}.snake-result h2{font-size:32px}.snake-player{font-size:21px}}
+
 </style>
 <style>
 .weapon-select{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}.weapon-kicker{font-size:12px;letter-spacing:4px;color:#00e5ff;font-weight:800}.weapon-select h2{margin:8px 0;font-size:34px}.weapon-select p{color:#9ba7c7;margin:0 0 24px}.weapon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(760px,94vw)}.weapon-card{min-height:190px;border:1px solid rgba(0,229,255,.35);background:rgba(10,15,40,.9);color:#fff;border-radius:18px;padding:22px;cursor:pointer;transition:.18s;box-shadow:0 0 25px rgba(0,229,255,.08)}.weapon-card:hover{transform:translateY(-5px);border-color:#00e5ff;box-shadow:0 0 30px rgba(0,229,255,.25)}.weapon-icon{font-size:48px;margin-bottom:12px}.weapon-card b{display:block;font-size:16px}.weapon-card span{display:block;margin-top:8px;color:#9ba7c7;font-size:13px}@media(max-width:700px){.weapon-grid{grid-template-columns:1fr}.weapon-card{min-height:130px}}
@@ -67,21 +94,81 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 .real-flag.au{background:#012169}.real-flag.au:before{width:48%;height:52%;left:0;top:0;background:#012169;border:1px solid #fff}.real-flag.eg{background:linear-gradient(#ce1126 0 33.33%,#fff 33.33% 66.66%,#000 66.66%)}
 .real-flag.ma{background:#c1272d}.real-flag.ma:before{content:'★';color:#006233;font-size:72px;left:118px;top:50px}.real-flag.tr{background:#e30a17}.real-flag.tr:before{content:'☾';color:#fff;font-size:70px;left:105px;top:50px}.real-flag.tr:after{content:'★';color:#fff;font-size:32px;left:165px;top:76px}
 @media(max-width:600px){.real-flag{width:240px;height:150px}.real-flag.ca:after{left:94px;top:36px}.real-flag.jp:before{inset:24% 40%}.real-flag.cn:before{left:18px}.real-flag.br:before{left:28px;top:15px;width:184px;height:120px}.real-flag.br:after{left:73px;top:46px;width:94px;height:58px}.real-flag.ma:before{left:92px;top:35px}.real-flag.tr:before{left:83px;top:35px}.real-flag.tr:after{left:132px;top:53px}}
+
+.auth-gate-tabs{display:flex;gap:8px;margin:0 0 18px}.auth-tab{flex:1;padding:10px;border:1px solid rgba(0,229,255,.25);border-radius:10px;background:#0d1230;color:#9eb3d8;font-weight:800;cursor:pointer}.auth-tab.active{background:linear-gradient(90deg,rgba(255,60,172,.22),rgba(0,229,255,.18));color:#fff;border-color:#00e5ff}.auth-form{display:none}.auth-form.active{display:block}.auth-form input{margin-top:10px}.auth-avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.auth-avatar{border:1px solid rgba(0,229,255,.2);background:#0d1230;border-radius:12px;padding:12px;font-size:28px;cursor:pointer}.auth-avatar.selected{border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,.25);transform:translateY(-1px)}.auth-note{font-size:12px;color:#8fa4c7;margin-top:10px;line-height:1.45}.auth-status{display:none;margin-top:12px;padding:10px;border-radius:10px;font-size:13px}.auth-status.error{display:block;background:rgba(255,60,108,.1);border:1px solid rgba(255,60,108,.35);color:#ff9bb5}.auth-status.ok{display:block;background:rgba(60,255,170,.08);border:1px solid rgba(60,255,170,.3);color:#8fffc8}.account-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.account-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3cff,#00e5ff);font-size:23px}
+ .profile-item#openRankings{display:flex;align-items:center;width:100%;text-align:left}.ranking-label{flex:1;text-align:left}.ranking-arrow{margin-left:auto;width:24px;text-align:center;font-size:14px;display:inline-flex;align-items:center;justify-content:center}.ranking-submenu{display:none;margin:4px 0 8px 34px;padding:0;background:transparent;border:0}.ranking-submenu.show{display:block}.ranking-choice{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;margin:4px 0;border:0;background:transparent;color:#9fb0d0;border-radius:8px;text-align:left;font:inherit;font-size:13px;cursor:pointer}.ranking-choice:hover{background:rgba(0,229,255,.08);color:#fff}.ranking-choice span{width:20px;display:inline-block}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="snake-starfall-result-style">
+.snake-starfall-result{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  box-sizing:border-box;
+}
+.snake-starfall-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:rgba(0,0,0,.68);
+  box-sizing:border-box;
+}
+.snake-starfall-gameover{
+  color:#ff3cac;
+  font:900 60px Arial,sans-serif;
+  letter-spacing:1px;
+  text-shadow:0 0 30px #ff3cac;
+  margin-bottom:18px;
+}
+.snake-starfall-pseudo{
+  color:#fff;
+  font:800 25px Arial,sans-serif;
+  margin-bottom:12px;
+}
+.snake-starfall-score{
+  color:#00e5ff;
+  font:800 22px Arial,sans-serif;
+  margin-bottom:28px;
+  text-shadow:0 0 16px #00e5ff;
+}
+.snake-starfall-replay{
+  margin-top:0;
+}
+</style>
 </head>
 <body>
 <div id="pseudoGate" style="position:fixed;inset:0;z-index:99999;background:rgba(3,5,18,.96);display:flex;align-items:center;justify-content:center;padding:20px">
-  <div style="width:min(420px,100%);padding:34px;border:1px solid rgba(0,229,255,.55);border-radius:18px;background:rgba(10,12,35,.98);box-shadow:0 0 45px rgba(0,229,255,.18);text-align:center">
+  <div style="width:min(470px,100%);padding:30px;border:1px solid rgba(0,229,255,.55);border-radius:18px;background:rgba(10,12,35,.98);box-shadow:0 0 45px rgba(0,229,255,.18);text-align:center">
     <div style="font-size:30px;font-weight:900;color:#fff;letter-spacing:2px;text-shadow:0 0 18px #ff3cac">NEONVERSE</div>
-    <div style="margin:12px 0 22px;color:#bdefff;font-weight:700">CHOISIS TON PSEUDO</div>
-    <input id="pseudoInput" maxlength="16" autocomplete="off" placeholder="Ton pseudo..." style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:10px;border:1px solid #00e5ff;background:#070b20;color:#fff;outline:none;font-size:16px;text-align:center">
-    <button id="pseudoBtn" style="margin-top:14px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#ff3cac,#00e5ff);color:#fff;font-weight:900;letter-spacing:1px;cursor:pointer">JOUER</button>
-    <div id="pseudoError" style="display:none;margin-top:10px;color:#ff6b9f;font-size:13px">Entre un pseudo pour continuer.</div>
+    <div style="margin:8px 0 18px;color:#bdefff;font-weight:700">TON COMPTE NEONVERSE</div>
+    <div class="auth-gate-tabs"><button class="auth-tab active" id="authTabSignup">CRÉER MON PROFIL</button></div>
+    <div class="auth-form active" id="authSignup">
+      <h2 style="margin:0 0 8px">Ton profil NEONVERSE</h2>
+      <p class="muted" style="margin:0 0 14px">Choisis ton pseudo et ton avatar. NEONVERSE te reconnaîtra automatiquement sur cet appareil.</p>
+      <input id="signupPseudo" maxlength="16" autocomplete="nickname" placeholder="Ton pseudo" style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:10px;border:1px solid rgba(0,229,255,.35);background:#070b20;color:#fff;outline:none;font-size:16px;text-align:center">
+      <div class="auth-avatar-grid" id="avatarGrid">
+        <button class="auth-avatar selected" data-avatar="🧑‍🚀" type="button">🧑‍🚀</button><button class="auth-avatar" data-avatar="🧑‍💻" type="button">🧑‍💻</button><button class="auth-avatar" data-avatar="🥷" type="button">🥷</button><button class="auth-avatar" data-avatar="🤖" type="button">🤖</button>
+        <button class="auth-avatar" data-avatar="👽" type="button">👽</button><button class="auth-avatar" data-avatar="🦾" type="button">🦾</button><button class="auth-avatar" data-avatar="🎮" type="button">🎮</button><button class="auth-avatar" data-avatar="⚡" type="button">⚡</button>
+      </div>
+      <button class="btn" id="signupBtn" style="width:100%;margin-top:16px">ENTRER DANS NEONVERSE</button>
+      <div class="auth-note">Aucun e-mail et aucun mot de passe. Le compte est créé automatiquement et ta session est conservée sur cet appareil.</div>
+    </div>
+    
+    <div id="authStatus" class="auth-status"></div>
   </div>
 </div>
 <button class="profile-menu-btn" id="profileMenuBtn" aria-label="Menu profil" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="profile-menu" id="profileMenu"><div class="profile-head"><strong id="menuPseudo">PLAYER</strong><small>Mon espace NEONVERSE</small></div><button class="profile-item" id="openProfile"><span>👤</span>Personnaliser mon profil</button><button class="profile-item" id="openFriends"><span>👥</span>Ma liste d'amis</button><button class="profile-item" id="openStats"><span>🏆</span>Mes statistiques</button></div>
+<div class="profile-menu" id="profileMenu"><div class="profile-head"><div style="display:flex;align-items:center;gap:10px"><div class="account-avatar" id="menuAvatar">🧑‍🚀</div><div><strong id="menuPseudo">Compte</strong><small>Mon espace NEONVERSE</small></div></div></div><button class="profile-item" id="openProfile"><span>👤</span>Personnaliser mon profil</button><button class="profile-item" id="openFriends"><span>👥</span>Ma liste d'amis</button><button class="profile-item" id="openStats"><span>🏆</span>Mes statistiques</button><button class="profile-item" id="openRankings"><span>📊</span><span class="ranking-label">Classements</span><span class="ranking-arrow" id="rankingArrow">▼</span></button><div class="ranking-submenu" id="rankingSubmenu"><button class="ranking-choice" data-rank="rankArena"><span>🎯</span>Cyber Arena</button><button class="ranking-choice" data-rank="rankStar"><span>☄️</span>Starfall</button><button class="ranking-choice" data-rank="rankCapitals"><span>🌍</span>Capitales du monde</button><button class="ranking-choice" data-rank="rankFlags"><span>🏳️</span>Reconnaissance des drapeaux</button><button class="ranking-choice" data-rank="rankSnake"><span>🐍</span>Serpent Neon</button></div></div>
 <div class="profile-panel" id="profilePanel"><div class="profile-box"><button class="profile-close" id="profileClose">✕</button><h2 id="profileTitle">Mon profil</h2><p class="muted" id="profileSubtitle">Personnalise ton espace NEONVERSE.</p><div id="profileContent"></div></div></div>
 <nav class="nav"><a class="logo" href="#home">NEON<span>VERSE</span></a><div class="navlinks"><a href="#games">Jeux</a><a href="#ranking">Classement</a><a href="#community">Communauté</a></div><a class="btn" href="#games">Jouer maintenant</a></nav>
 
@@ -105,8 +192,17 @@ section{padding:80px 6%;max-width:1300px;margin:auto}.eyebrow{color:#00e5ff;font
 <article class="card"><div class="game-art">🏳️</div><span class="tag">QUIZ • DRAPEAUX</span><h3>Reconnais les drapeaux</h3><p>Observe le drapeau et trouve à quel pays il appartient.</p><button class="btn play" onclick="openGame('flags')">JOUER</button></article>
 </div></section>
 
-<section id="ranking"><div class="eyebrow">TOP PLAYERS • LIVE</div><h2 class="title">Classement en direct</h2><div class="card">
-<div id="liveLeaderboard"><div class="leader"><div class="name">Chargement du classement…</div></div></div>
+<section id="discover-games"><div class="eyebrow">NOUVEAUTÉS • ARCADE</div><h2 class="title">À découvrir</h2>
+<div class="grid">
+<article class="card"><div class="game-art">🐍</div><span class="tag">ARCADE • RÉFLEXES</span><h3>Serpent Neon</h3><p>Mange les bonus, grandis et bats ton meilleur score sans toucher les murs ni ton propre corps.</p><button class="btn play" onclick="openGame('snake')">JOUER</button></article>
+</div></section>
+
+<section id="ranking"><div class="eyebrow">TOP PLAYERS • LIVE</div><h2 class="title">Classements par jeu</h2><p class="muted" style="max-width:760px;margin:0 auto 24px;text-align:center">Chaque jeu possède son propre classement. Les Dames Neon et le Morpion Neon ne sont pas inclus.</p><div class="game-rankings">
+<div class="card game-ranking"><div class="tag">🎯 CYBER ARENA</div><h3>Classement Cyber Arena</h3><div id="rankArena"><div class="leader"><div class="name">Chargement…</div></div></div></div>
+<div class="card game-ranking"><div class="tag">☄️ STARFALL</div><h3>Classement Starfall</h3><div id="rankStar"><div class="leader"><div class="name">Chargement…</div></div></div></div>
+<div class="card game-ranking"><div class="tag">🌍 CAPITALES DU MONDE</div><h3>Classement Capitales</h3><div id="rankCapitals"><div class="leader"><div class="name">Chargement…</div></div></div></div>
+<div class="card game-ranking"><div class="tag">🏳️ DRAPEAUX</div><h3>Classement Reconnaissance des drapeaux</h3><div id="rankFlags"><div class="leader"><div class="name">Chargement…</div></div></div></div>
+<div class="card game-ranking"><div class="tag">🐍 SERPENT NEON</div><h3>Classement Serpent Neon</h3><div id="rankSnake"><div class="leader"><div class="name">Chargement…</div></div></div></div>
 </div></section>
 
 <section id="community"><div class="eyebrow">COMMUNAUTÉ</div><div class="community"><div class="card big"><h2>La prochaine partie commence ici.</h2><p class="muted">Défie tes amis, compare tes scores et construis ta réputation dans le Neonverse.</p><a class="btn" href="#games">LANCER UNE PARTIE</a></div><div class="card big"><div class="tag">LIVE</div><h3>Serveur NEONVERSE</h3><p class="muted" id="liveStats">Chargement des statistiques en direct…</p></div></div></section>
@@ -120,8 +216,9 @@ const SUPABASE_URL='https://alfzlgbbfefvyttllqey.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_q8pAFxBxKE_JNBXVYzhYTw_-W3vLlAe';
 const liveDbReady=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&window.supabase;
 const liveDb=liveDbReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+window.neonverseAuth=liveDb;
 async function submitLiveScore(game,score,extra={}){if(!liveDb)return;if(!window.neonversePseudo)return;try{await liveDb.from('neon_scores').insert({pseudo:String(window.neonversePseudo).slice(0,16),game,score:Number(score)||0,extra});}catch(e){console.warn('Live score unavailable',e);}}
-async function loadLiveStats(){const board=document.getElementById('liveLeaderboard'),stats=document.getElementById('liveStats');if(!board||!stats)return;if(!liveDb){board.innerHTML='<div class="leader"><div class="name">Classement live indisponible</div></div>';stats.textContent='Connexion Supabase non configurée.';return;}try{const {data,error}=await liveDb.from('neon_scores').select('pseudo,score,game,created_at');if(error)throw error;const totals={};const games=new Set();(data||[]).forEach(r=>{const p=String(r.pseudo||'PLAYER');totals[p]=(totals[p]||0)+(Number(r.score)||0);games.add(r.game)});const top=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);board.innerHTML=top.length?top.map(([p,pts],i)=>`<div class="leader"><div class="rank">${i+1}</div><div class="avatar">${escapeHtmlLive(p.slice(0,2).toUpperCase())}</div><div class="name">${escapeHtmlLive(p)}</div><div class="points">${pts.toLocaleString('fr-FR')} XP</div></div>`).join(''):'<div class="leader"><div class="name">Aucun score pour le moment.</div></div>';stats.innerHTML=`🎮 ${Object.keys(totals).length} joueur(s) enregistré(s)<br>🔥 ${games.size} jeu(x) avec des scores<br>🏆 ${top.length?top[0][1].toLocaleString('fr-FR'):'0'} XP pour le meilleur joueur`; }catch(e){console.warn('Live stats unavailable',e);stats.textContent='Impossible de charger les statistiques en direct.';}}
+async function loadLiveStats(){const ids={"Cyber Arena":'rankArena',"Starfall":'rankStar',"Capitales du monde":'rankCapitals',"Reconnaissance des drapeaux":'rankFlags',"Serpent Neon":'rankSnake'};const stats=document.getElementById('liveStats');if(!liveDb){Object.values(ids).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="leader"><div class="name">Classement live indisponible</div></div>'});if(stats)stats.textContent='Connexion Supabase non configurée.';return;}try{const {data,error}=await liveDb.from('neon_scores').select('pseudo,score,game,created_at');if(error)throw error;for(const [game,id] of Object.entries(ids)){const el=document.getElementById(id);if(!el)continue;const rows=(data||[]).filter(r=>r.game===game).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).slice(0,10);el.innerHTML=rows.length?rows.map((r,i)=>`<div class="leader"><div class="rank">${i+1}</div><div class="avatar">${escapeHtmlLive(String(r.pseudo||'PLAYER').slice(0,2).toUpperCase())}</div><div class="name">${escapeHtmlLive(String(r.pseudo||'PLAYER'))}</div><div class="points">${(Number(r.score)||0).toLocaleString('fr-FR')} pts</div></div>`).join(''):'<div class="leader"><div class="name">Aucun score pour le moment.</div></div>';}if(stats){const players=new Set((data||[]).map(r=>r.pseudo).filter(Boolean));const games=new Set((data||[]).map(r=>r.game).filter(Boolean));stats.innerHTML=`🎮 ${players.size} joueur(s) enregistré(s)<br>🔥 ${games.size} jeu(x) avec des scores`;}}catch(e){console.warn('Live stats unavailable',e);Object.values(ids).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="leader"><div class="name">Impossible de charger le classement.</div></div>'});if(stats)stats.textContent='Impossible de charger les statistiques en direct.';}}
 function escapeHtmlLive(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 let liveChannel=null;function startLiveRealtime(){if(!liveDb)return;liveChannel=liveDb.channel('neonverse-live-scores').on('postgres_changes',{event:'*',schema:'public',table:'neon_scores'},()=>loadLiveStats()).subscribe();}
 window.addEventListener('load',()=>{loadLiveStats();startLiveRealtime();});
@@ -129,10 +226,57 @@ window.addEventListener('load',()=>{loadLiveStats();startLiveRealtime();});
 <script>
 const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle'),scoreEl=document.getElementById('gameScore');
 let cleanup=()=>{};
-function openGame(type){cleanup();modal.classList.add('show'); if(type==='arena')arena();if(type==='star')star();if(type==='tic')tic();if(type==='checkers')checkers();if(type==='capitals')geoQuiz('capitals');if(type==='flags')geoQuiz('flags');if(type==='map')worldMapQuiz()}
+function openGame(type){cleanup();modal.classList.add('show'); if(type==='arena')arena();if(type==='star')star();if(type==='tic')tic();if(type==='checkers')checkers();if(type==='capitals')geoQuiz('capitals');if(type==='flags')geoQuiz('flags');if(type==='map')worldMapQuiz();if(type==='snake')snake()}
 function closeGame(){cleanup();modal.classList.remove('show');area.innerHTML=''}
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
 
+function snake(){
+title.textContent='🐍 SERPENT NEON';
+area.innerHTML=`<div class="snake-shell"><div class="snake-top"><div><b>🐍 SERPENT NEON</b><span>Flèches / ZQSD ou boutons tactiles pour te déplacer</span></div><div class="snake-score">SCORE <strong id="snakeScore">0</strong></div></div><canvas id="snakeCanvas" width="560" height="560"></canvas><div class="snake-touch"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><div class="snake-help">Mange les orbes • ne touche ni les murs ni ton propre serpent</div></div>`;
+const canvas=document.getElementById('snakeCanvas'),ctx=canvas.getContext('2d');
+const cols=20,rows=20,cell=canvas.width/cols;let snakeBody=[{x:10,y:10},{x:9,y:10},{x:8,y:10}],dir={x:1,y:0},nextDir={x:1,y:0},food=spawnFood(),score=0,alive=true,timer=null;
+function spawnFood(){let f;do{f={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}while(snakeBody.some(p=>p.x===f.x&&p.y===f.y));return f}
+function setDir(x,y){if(!alive)return;if(x===-dir.x&&y===-dir.y)return;nextDir={x,y}}
+function key(e){const k=e.key.toLowerCase();if(k==='arrowup'||k==='z')setDir(0,-1);else if(k==='arrowdown'||k==='s')setDir(0,1);else if(k==='arrowleft'||k==='q')setDir(-1,0);else if(k==='arrowright'||k==='d')setDir(1,0)}
+document.addEventListener('keydown',key);
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(4,8,24,.96)';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.strokeStyle='rgba(0,229,255,.07)';for(let i=0;i<=cols;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,canvas.height);ctx.stroke()}for(let j=0;j<=rows;j++){ctx.beginPath();ctx.moveTo(0,j*cell);ctx.lineTo(canvas.width,j*cell);ctx.stroke()}
+ // Orbe à manger plus gros et plus travaillé
+ const fx=(food.x+.5)*cell,fy=(food.y+.5)*cell;
+ const pulse=1+Math.sin(performance.now()/180)*.08;
+ ctx.save();ctx.translate(fx,fy);ctx.scale(pulse,pulse);ctx.shadowBlur=28;ctx.shadowColor='#ff3cac';
+ ctx.fillStyle='rgba(255,60,172,.16)';ctx.beginPath();ctx.arc(0,0,cell*.46,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#ff3cac';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,cell*.39,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='#ffd2ed';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,cell*.28,0,Math.PI*2);ctx.stroke();
+ const g=ctx.createRadialGradient(-3,-4,2,0,0,cell*.25);g.addColorStop(0,'#fff');g.addColorStop(.28,'#ffb3df');g.addColorStop(1,'#ff3cac');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,cell*.22,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-cell*.08,-cell*.08,cell*.06,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.shadowBlur=16;snakeBody.forEach((p,i)=>{const x=p.x*cell+2,y=p.y*cell+2,w=cell-4;ctx.shadowColor=i===0?'#00e5ff':'#8a5cff';ctx.fillStyle=i===0?'#00e5ff':'#7b61ff';ctx.fillRect(x,y,w,w);if(i===0){ctx.fillStyle='#061126';ctx.beginPath();ctx.arc(x+w*.68,y+w*.3,2.4,0,Math.PI*2);ctx.arc(x+w*.68,y+w*.7,2.4,0,Math.PI*2);ctx.fill()}});ctx.shadowBlur=0;
+}
+function end(){
+ alive=false;
+ clearInterval(timer);
+ const playerName=String(window.neonversePseudo||'Joueur').trim()||'Joueur';
+ scoreEl.textContent='GAME OVER • '+score+' points';
+
+ area.innerHTML=`<div class="snake-starfall-result">
+   <div class="snake-starfall-overlay">
+     <div class="snake-starfall-gameover">GAME OVER</div>
+     <div class="snake-starfall-pseudo">${escapeHtmlLive(playerName)}</div>
+     <div class="snake-starfall-score">SCORE ${score}</div>
+     <button class="btn snake-starfall-replay" id="snakeReplay">🔄 REJOUER</button>
+   </div>
+ </div>`;
+
+ document.getElementById('snakeReplay').onclick=()=>snake();
+ submitLiveScore('Serpent Neon',score,{length:snakeBody.length});
+}
+
+function tick(){if(!alive)return;dir=nextDir;const head={x:snakeBody[0].x+dir.x,y:snakeBody[0].y+dir.y};if(head.x<0||head.x>=cols||head.y<0||head.y>=rows||snakeBody.some(p=>p.x===head.x&&p.y===head.y)){end();return}snakeBody.unshift(head);if(head.x===food.x&&head.y===food.y){score+=100;scoreEl.textContent=score;document.getElementById('snakeScore').textContent=score;food=spawnFood();if(timer){clearInterval(timer);timer=setInterval(tick,Math.max(75,145-Math.floor(score/500)*5))}}else snakeBody.pop();draw()}
+document.querySelectorAll('.snake-touch button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const d=b.dataset.dir;if(d==='up')setDir(0,-1);if(d==='down')setDir(0,1);if(d==='left')setDir(-1,0);if(d==='right')setDir(1,0)}));
+let touchStart=null;canvas.addEventListener('touchstart',e=>{const t=e.touches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)},{passive:true});
+draw();timer=setInterval(tick,145);cleanup=()=>{alive=false;clearInterval(timer);document.removeEventListener('keydown',key)}
+}
 function arena(){
 title.textContent='🎯 CYBER ARENA';
 area.innerHTML=`<div class="weapon-select"><div class="weapon-kicker">CYBER ARENA</div><h2>CHOISIS TON ARME</h2><p>Choisis ton arme avant de commencer.</p><div class="weapon-grid"><button class="weapon-card" data-weapon="smg"><div class="weapon-icon">🔫</div><b>MITRAILLETTE</b><span>30 balles • rapide</span></button><button class="weapon-card" data-weapon="rifle"><div class="weapon-icon">▰</div><b>FUSIL D'ASSAUT</b><span>20 balles • précis</span></button><button class="weapon-card" data-weapon="pistol"><div class="weapon-icon">◼</div><b>PISTOLET</b><span>12 balles • très précis</span></button></div></div>`;
@@ -226,7 +370,7 @@ cleanup=()=>{active=false;if(aiTimer)clearTimeout(aiTimer);style.remove()}
 function star(){
 title.textContent='🚀 STARFALL';area.innerHTML='<canvas id="g" width="900" height="600"></canvas><div class="hint">← → / A D pour déplacer • Survis aux vagues !</div>';
 const c=g,ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
-let keys={},x=450,y=520,score=0,lives=3,run=true,rocks=[],wave=1,passed=0,waveTimer=0,waveBanner=240,gameOver=false;let playerName=(window.neonversePseudo||'');
+let keys={},x=450,y=520,score=0,lives=3,run=true,rocks=[],wave=1,passed=0,waveTimer=0,waveBanner=240,gameOver=false;window.__starScoreSubmitted=false;let playerName=(window.neonversePseudo||'');
 const stars=[];for(let i=0;i<55;i++)stars.push({x:(i*83)%900,y:(i*137)%600,size:i%3+1,bright:i%4===0});
 function kd(e){keys[e.key.toLowerCase()]=1}function ku(e){keys[e.key.toLowerCase()]=0}
 addEventListener('keydown',kd);addEventListener('keyup',ku);
@@ -277,6 +421,7 @@ function frame(){
  ctx.fillStyle='#050817';ctx.fillRect(0,0,900,600);
  for(const st of stars){ctx.fillStyle=st.bright?'#fff':'#bdefff';ctx.fillRect(st.x,st.y,st.size,st.size)}
  if(gameOver){
+   if(!window.__starScoreSubmitted){window.__starScoreSubmitted=true;submitLiveScore('Starfall',score,{lives,wave});}
    ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(0,0,900,600);
    ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.shadowBlur=30;ctx.shadowColor='#ff3cac';ctx.fillStyle='#ff3cac';
@@ -391,7 +536,7 @@ function geoQuiz(kind){
  const qEl=document.getElementById('geoQuestion'),aEl=document.getElementById('geoAnswers'),st=document.getElementById('geoStatus'),timerEl=document.getElementById('geoTimer'),pointsEl=document.getElementById('geoPoints');
  function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
  function render(){
-  if(index>=questions.length){clearInterval(timer);title.textContent='🏆 QUIZ TERMINÉ';scoreEl.textContent=score+' points';area.innerHTML=`<div style="text-align:center;max-width:620px;margin:0 auto;padding:20px"><div class="eyebrow">RÉSULTAT</div><h2 style="font-size:38px;margin:10px 0">${score} points</h2><p class="muted">Tu as terminé les 10 questions. Plus tu réponds vite, plus tu marques de points !</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" id="geoReplay">🔄 REJOUER</button><button class="btn" id="geoOther">← CHOISIR UN AUTRE JEU</button></div></div>`;document.getElementById('geoReplay').onclick=()=>geoQuiz(kind);document.getElementById('geoOther').onclick=()=>{clearInterval(timer);area.innerHTML='';document.getElementById('modal').classList.remove('show');cleanup=()=>{}};return;}
+  if(index>=questions.length){clearInterval(timer);submitLiveScore(kind==='capitals'?'Capitales du monde':'Reconnaissance des drapeaux',score,{questions:questions.length});title.textContent='🏆 QUIZ TERMINÉ';scoreEl.textContent=score+' points';area.innerHTML=`<div style="text-align:center;max-width:620px;margin:0 auto;padding:20px"><div class="eyebrow">RÉSULTAT</div><h2 style="font-size:38px;margin:10px 0">${score} points</h2><p class="muted">Tu as terminé les 10 questions. Plus tu réponds vite, plus tu marques de points !</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" id="geoReplay">🔄 REJOUER</button><button class="btn" id="geoOther">← CHOISIR UN AUTRE JEU</button></div></div>`;document.getElementById('geoReplay').onclick=()=>geoQuiz(kind);document.getElementById('geoOther').onclick=()=>{clearInterval(timer);area.innerHTML='';document.getElementById('modal').classList.remove('show');cleanup=()=>{}};return;}
   answered=false;const item=questions[index];
   if(kind==='capitals'){qEl.innerHTML=`Quelle est la capitale de <strong>${item[0]}</strong> ?`;const answers=shuffle([item[1],...shuffle(capitals.filter(x=>x[1]!==item[1]).map(x=>x[1])).slice(0,3)]);aEl.innerHTML=answers.map(v=>`<button class="btn geo-answer" data-answer="${escapeGeo(v)}">${escapeGeo(v)}</button>`).join('');}
   else{qEl.innerHTML=`Quel pays possède ce drapeau ?<div class="real-flag"><img src="${flagData(item[0])}" alt="Drapeau de ${escapeGeo(item[1])}"></div>`;const answers=shuffle([item[1],...shuffle(flags.filter(x=>x[1]!==item[1]).map(x=>x[1])).slice(0,3)]);aEl.innerHTML=answers.map(v=>`<button class="btn geo-answer" data-answer="${escapeGeo(v)}">${escapeGeo(v)}</button>`).join('');}
@@ -495,21 +640,28 @@ function checkers(){
 
 <script>
 (function(){
-  const gate=document.getElementById('pseudoGate'), input=document.getElementById('pseudoInput'), btn=document.getElementById('pseudoBtn'), err=document.getElementById('pseudoError');
-  window.neonversePseudo='';
-  function enter(){const v=input.value.trim(); if(!v){err.style.display='block';return;} window.neonversePseudo=v.slice(0,16); gate.style.display='none'; document.body.dataset.pseudo=window.neonversePseudo;}
-  btn.addEventListener('click',enter); input.addEventListener('keydown',e=>{if(e.key==='Enter')enter();}); setTimeout(()=>input.focus(),50);
+  const gate=document.getElementById('pseudoGate'),status=document.getElementById('authStatus');
+  const signupPseudo=document.getElementById('signupPseudo'),signupBtn=document.getElementById('signupBtn');
+  let selectedAvatar='🧑‍🚀';
+  function setStatus(msg,kind='error'){status.textContent=msg;status.className='auth-status '+kind}
+  function clearStatus(){status.textContent='';status.className='auth-status'}
+  document.querySelectorAll('.auth-avatar').forEach(b=>b.onclick=()=>{document.querySelectorAll('.auth-avatar').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedAvatar=b.dataset.avatar});
+  function applyUser(user){if(!user)return;const meta=user.user_metadata||{};window.neonversePseudo=String(meta.pseudo||localStorage.getItem('neonversePseudo')||'Joueur').slice(0,16);window.neonverseAvatar=meta.avatar||localStorage.getItem('neonverseAvatar')||'🧑‍🚀';document.body.dataset.pseudo=window.neonversePseudo;document.body.dataset.avatar=window.neonverseAvatar;gate.style.display='none';document.getElementById('menuPseudo').textContent=window.neonversePseudo;document.getElementById('menuAvatar').textContent=window.neonverseAvatar;try{localStorage.setItem('neonversePseudo',window.neonversePseudo);localStorage.setItem('neonverseAvatar',window.neonverseAvatar)}catch(e){}}
+  async function restoreSession(){if(!liveDb){setStatus('Connexion au compte indisponible.');return}const {data,error}=await liveDb.auth.getSession();if(error){setStatus('Impossible de vérifier le compte.');return}if(data.session){applyUser(data.session.user);return}const savedPseudo=localStorage.getItem('neonversePseudo');if(savedPseudo){window.neonversePseudo=savedPseudo;window.neonverseAvatar=localStorage.getItem('neonverseAvatar')||'🧑‍🚀';gate.style.display='none';document.getElementById('menuPseudo').textContent=window.neonversePseudo;document.getElementById('menuAvatar').textContent=window.neonverseAvatar;return}gate.style.display='flex';setTimeout(()=>signupPseudo?.focus(),50)}
+  signupBtn.onclick=async()=>{clearStatus();const pseudo=signupPseudo.value.trim().replace(/\s+/g,' ');if(pseudo.length<2){setStatus('Ton pseudo doit contenir au moins 2 caractères.');return}signupBtn.disabled=true;signupBtn.textContent='ENTRÉE...';const finalPseudo=pseudo.slice(0,16);try{localStorage.setItem('neonversePseudo',finalPseudo);localStorage.setItem('neonverseAvatar',selectedAvatar);if(liveDb){try{const {data,error}=await liveDb.auth.signInAnonymously();if(!error&&data.user){const {error:updateError}=await liveDb.auth.updateUser({data:{pseudo:finalPseudo,avatar:selectedAvatar,bio:''}});if(!updateError){applyUser({...data.user,user_metadata:{...(data.user.user_metadata||{}),pseudo:finalPseudo,avatar:selectedAvatar}});return}}}catch(e){console.warn('Compte cloud indisponible, passage en mode local:',e.message)}}window.neonversePseudo=finalPseudo;window.neonverseAvatar=selectedAvatar;gate.style.display='none';document.getElementById('menuPseudo').textContent=finalPseudo;document.getElementById('menuAvatar').textContent=selectedAvatar;setStatus('Compte créé sur cet appareil.','ok');setTimeout(clearStatus,1800)}finally{signupBtn.disabled=false;signupBtn.textContent='ENTRER DANS NEONVERSE'}};
+  if(liveDb){liveDb.auth.onAuthStateChange((_event,session)=>{if(session)applyUser(session.user)});restoreSession()}else{setStatus('Supabase n’est pas disponible.');gate.style.display='flex'}
 })();
 </script>
 <script id="profile-menu-script">
 (function(){
  const btn=document.getElementById('profileMenuBtn'),menu=document.getElementById('profileMenu'),panel=document.getElementById('profilePanel'),content=document.getElementById('profileContent'),title=document.getElementById('profileTitle'),sub=document.getElementById('profileSubtitle');let friends=JSON.parse(localStorage.getItem('neonverseFriends')||'[]');
- function pseudo(){return (window.neonversePseudo||'PLAYER').trim()||'PLAYER'}function escapeHtml(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}function refreshHead(){document.getElementById('menuPseudo').textContent=pseudo()}function closeMenu(){menu.classList.remove('show');btn.setAttribute('aria-expanded','false')}function openPanel(kind){closeMenu();panel.classList.add('show');if(kind==='profile')renderProfile();if(kind==='friends')renderFriends();if(kind==='stats')renderStats()}
- function renderProfile(){title.textContent='👤 Personnaliser mon profil';sub.textContent='Modifie ton pseudo et ta présentation.';content.innerHTML=`<div class="profile-field"><label>PSEUDO</label><input id="profilePseudo" maxlength="18" value="${escapeHtml(pseudo())}"></div><div class="profile-field"><label>BIO</label><input id="profileBio" maxlength="80" placeholder="Ma bio NEONVERSE" value="${escapeHtml(localStorage.getItem('neonverseBio')||'')}"></div><div class="profile-actions"><button class="btn" id="saveProfile">💾 ENREGISTRER</button></div>`;document.getElementById('saveProfile').onclick=()=>{let p=document.getElementById('profilePseudo').value.trim().replace(/\s+/g,' ');if(!p)return;window.neonversePseudo=p.slice(0,16);localStorage.setItem('neonverseBio',document.getElementById('profileBio').value.trim());refreshHead();renderProfile()}}
- function renderFriends(){title.textContent='👥 Mes amis';sub.textContent='Ajoute des amis avec leur pseudo sur cet appareil.';content.innerHTML=`<div class="profile-field"><label>AJOUTER UN AMI</label><div style="display:flex;gap:8px"><input id="friendInput" maxlength="18" placeholder="Pseudo de ton ami"><button class="btn" id="addFriend">AJOUTER</button></div></div><div class="friend-list" id="friendList"></div>`;document.getElementById('addFriend').onclick=addFriend;drawFriends()}
- function addFriend(){let v=document.getElementById('friendInput').value.trim().replace(/\s+/g,' ');if(!v||v.toLowerCase()===pseudo().toLowerCase())return;if(!friends.some(x=>x.toLowerCase()===v.toLowerCase())){friends.push(v);localStorage.setItem('neonverseFriends',JSON.stringify(friends));drawFriends()}document.getElementById('friendInput').value=''}function drawFriends(){const box=document.getElementById('friendList');if(!box)return;box.innerHTML=friends.length?friends.map((f,i)=>`<div class="friend-row"><div class="friend-avatar">${escapeHtml(f.slice(0,2).toUpperCase())}</div><div class="friend-name">${escapeHtml(f)}</div><div class="friend-status">● AJOUTÉ</div><button class="friend-remove" data-i="${i}">✕</button></div>`).join(''):'<p class="muted">Aucun ami pour le moment.</p>';box.querySelectorAll('.friend-remove').forEach(x=>x.onclick=()=>{friends.splice(Number(x.dataset.i),1);localStorage.setItem('neonverseFriends',JSON.stringify(friends));drawFriends()})}
- function renderStats(){title.textContent='🏆 Mes statistiques';sub.textContent='Tes statistiques enregistrées sur cet appareil.';let a=JSON.parse(localStorage.getItem('neonArenaScores')||'[]'),best=a.length?Math.max(...a.map(x=>Number(x.score)||0)):0;content.innerHTML=`<div class="card" style="padding:18px;margin-top:12px"><p>🎯 Meilleur score Cyber Arena : <strong>${best.toLocaleString('fr-FR')}</strong></p><p>🎯 Parties enregistrées : <strong>${a.length}</strong></p><p>👥 Amis : <strong>${friends.length}</strong></p></div>`}
- btn.onclick=()=>{const on=menu.classList.toggle('show');btn.setAttribute('aria-expanded',on)};document.getElementById('openProfile').onclick=()=>openPanel('profile');document.getElementById('openFriends').onclick=()=>openPanel('friends');document.getElementById('openStats').onclick=()=>openPanel('stats');document.getElementById('profileClose').onclick=()=>panel.classList.remove('show');panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('show')});document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)closeMenu()});refreshHead();
+ function pseudo(){return (window.neonversePseudo||'Joueur').trim()||'Joueur'}function avatar(){return window.neonverseAvatar||'🧑‍🚀'}function escapeHtml(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}function refreshHead(){document.getElementById('menuPseudo').textContent=pseudo();document.getElementById('menuAvatar').textContent=avatar()}function closeMenu(){menu.classList.remove('show');btn.setAttribute('aria-expanded','false')}function openPanel(kind){closeMenu();panel.classList.add('show');if(kind==='profile')renderProfile();if(kind==='friends')renderFriends();if(kind==='stats')renderStats()}
+ async function renderProfile(){const u=window.neonverseAuth?(await window.neonverseAuth.auth.getUser()).data.user:null;const meta=u?.user_metadata||{};title.textContent='👤 Personnaliser mon profil';sub.textContent='Ton pseudo et ton profil sont liés à ton compte.';const currentAvatar=meta.avatar||avatar();content.innerHTML=`<div class="profile-field"><label>PSEUDO</label><input id="profilePseudo" maxlength="16" value="${escapeHtml(meta.pseudo||pseudo())}"></div><div class="profile-field"><label>AVATAR</label><div class="auth-avatar-grid" id="profileAvatarGrid">${['🧑‍🚀','🧑‍💻','🥷','🤖','👽','🦾','🎮','⚡'].map(a=>`<button type="button" class="auth-avatar ${a===currentAvatar?'selected':''}" data-avatar="${a}">${a}</button>`).join('')}</div></div><div class="profile-field"><label>BIO</label><input id="profileBio" maxlength="80" placeholder="Ma bio NEONVERSE" value="${escapeHtml(meta.bio||localStorage.getItem('neonverseBio')||'')}"></div><div class="profile-actions"><button class="btn" id="saveProfile">💾 ENREGISTRER</button></div>`;let picked=currentAvatar;content.querySelectorAll('.auth-avatar').forEach(b=>b.onclick=()=>{content.querySelectorAll('.auth-avatar').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');picked=b.dataset.avatar});document.getElementById('saveProfile').onclick=async()=>{const p=document.getElementById('profilePseudo').value.trim().replace(/\s+/g,' ');if(p.length<2)return;try{const {error}=await window.neonverseAuth.auth.updateUser({data:{pseudo:p.slice(0,16),avatar:picked,bio:document.getElementById('profileBio').value.trim().slice(0,80)}});if(error)throw error;window.neonversePseudo=p.slice(0,16);window.neonverseAvatar=picked;localStorage.setItem('neonverseBio',document.getElementById('profileBio').value.trim().slice(0,80));refreshHead();renderProfile()}catch(e){alert(e.message||'Impossible de modifier le profil.')}}}
+ function renderFriends(){title.textContent='👥 Mes amis';sub.textContent='Ta liste d’amis est enregistrée sur cet appareil.';content.innerHTML=`<div class="profile-field"><label>AJOUTER UN AMI</label><div style="display:flex;gap:8px"><input id="friendInput" maxlength="18" placeholder="Pseudo de ton ami"><button class="btn" id="addFriend">AJOUTER</button></div></div><div class="friend-list" id="friendList"></div>`;document.getElementById('addFriend').onclick=addFriend;drawFriends()}
+ function addFriend(){let v=document.getElementById('friendInput').value.trim().replace(/\s+/g,' ');if(!v||v.toLowerCase()===pseudo().toLowerCase())return;if(!friends.some(x=>x.toLowerCase()===v.toLowerCase())){friends.push(v);localStorage.setItem('neonverseFriends',JSON.stringify(friends));drawFriends()}document.getElementById('friendInput').value=''}
+ function drawFriends(){const box=document.getElementById('friendList');if(!box)return;box.innerHTML=friends.length?friends.map((f,i)=>`<div class="friend-row"><div class="friend-avatar">${escapeHtml(f.slice(0,2).toUpperCase())}</div><div class="friend-name">${escapeHtml(f)}</div><div class="friend-status">● AJOUTÉ</div><button class="friend-remove" data-i="${i}">✕</button></div>`).join(''):'<p class="muted">Aucun ami pour le moment.</p>';box.querySelectorAll('.friend-remove').forEach(x=>x.onclick=()=>{friends.splice(Number(x.dataset.i),1);localStorage.setItem('neonverseFriends',JSON.stringify(friends));drawFriends()})}
+ function renderStats(){title.textContent='🏆 Mes statistiques';sub.textContent='Tes statistiques enregistrées sur cet appareil et tes scores live.';let a=JSON.parse(localStorage.getItem('neonArenaScores')||'[]'),best=a.length?Math.max(...a.map(x=>Number(x.score)||0)):0;content.innerHTML=`<div class="card" style="padding:18px;margin-top:12px"><p>🎯 Meilleur score Cyber Arena : <strong>${best.toLocaleString('fr-FR')}</strong></p><p>🎯 Parties enregistrées : <strong>${a.length}</strong></p><p>👥 Amis : <strong>${friends.length}</strong></p><p>🔐 Compte : <strong>${window.neonverseAuth?'connecté':'non connecté'}</strong></p></div><div class="account-actions"><button class="btn" id="logoutBtn">SE DÉCONNECTER</button></div>`;document.getElementById('logoutBtn').onclick=async()=>{if(window.neonverseAuth)await window.neonverseAuth.auth.signOut();location.reload()}}
+ btn.onclick=()=>{const on=menu.classList.toggle('show');btn.setAttribute('aria-expanded',on)};document.getElementById('openProfile').onclick=()=>openPanel('profile');document.getElementById('openFriends').onclick=()=>openPanel('friends');document.getElementById('openStats').onclick=()=>{closeMenu();panel.classList.add('show');renderStats()};const rankingsBtn=document.getElementById('openRankings'),rankingSubmenu=document.getElementById('rankingSubmenu');rankingsBtn.onclick=(e)=>{e.preventDefault();e.stopPropagation();const open=rankingSubmenu.classList.toggle('show');const arrow=document.getElementById('rankingArrow');if(arrow)arrow.textContent=open?'▲':'▼';};document.querySelectorAll('.ranking-choice').forEach(choice=>choice.onclick=()=>{const id=choice.dataset.rank;closeMenu();document.getElementById('ranking')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.getElementById(id)?.closest('.game-ranking')?.scrollIntoView({behavior:'smooth',block:'center'}),250)});document.getElementById('profileClose').onclick=()=>panel.classList.remove('show');panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('show')});document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)closeMenu()});refreshHead();
 })();
 </script>
 </body>
